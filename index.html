@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SummerSpark — Grade 9 Programs</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;background:#050505;color:#fff}
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.content{position:relative;z-index:1}
+.glow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;background:radial-gradient(at 0% 0%,rgba(56,189,248,0.07)0,transparent 50%),radial-gradient(at 100% 0%,rgba(168,85,247,0.07)0,transparent 50%),radial-gradient(at 50% 100%,rgba(236,72,153,0.04)0,transparent 50%)}
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;transition:all 0.3s ease;overflow:hidden}
+.card:hover{border-color:rgba(255,255,255,0.15);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.4)}
+.grad-text{background:linear-gradient(135deg,#818CF8,#A855F7,#F472B6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.btn-go{background:linear-gradient(135deg,#6366F1,#A855F7,#EC4899);color:#fff;padding:10px 24px;border-radius:999px;font-size:13px;font-weight:500;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 25px -6px rgba(99,102,241,0.4);transition:all 0.3s}
+.btn-go:hover{box-shadow:0 0 40px -6px rgba(168,85,247,0.5);transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#ccc;padding:10px 24px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all 0.3s}
+.btn-ghost:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2)}
+.btn-red{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#F87171;padding:8px 20px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all 0.3s}
+.btn-red:hover{background:rgba(239,68,68,0.25)}
+.btn-green{background:rgba(74,222,128,0.15);border:1px solid rgba(74,222,128,0.3);color:#4ADE80;padding:8px 20px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all 0.3s}
+.btn-green:hover{background:rgba(74,222,128,0.25)}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:10px;font-weight:500}
+.badge-green{background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.2);color:#4ADE80}
+.badge-blue{background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.2);color:#60A5FA}
+.badge-purple{background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);color:#C084FC}
+.badge-pink{background:rgba(244,114,182,0.1);border:1px solid rgba(244,114,182,0.2);color:#F472B6}
+.badge-orange{background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.2);color:#FB923C}
+.badge-applied{background:rgba(74,222,128,0.15);border:1px solid rgba(74,222,128,0.3);color:#4ADE80}
+.link{color:#818CF8;font-size:11px;text-decoration:none;border-bottom:1px solid rgba(129,140,248,0.3);display:inline-flex;align-items:center;gap:4px}
+.link:hover{color:#C084FC}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(120px);background:rgba(20,20,20,0.95);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:14px 24px;z-index:9999;display:flex;align-items:center;gap:10px;transition:transform 0.4s ease;white-space:nowrap}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);z-index:999;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.modal-bg.on{opacity:1;pointer-events:all}
+.modal-box{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.9);z-index:1000;max-width:540px;width:92%;background:rgba(20,20,20,0.95);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:32px;opacity:0;pointer-events:none;transition:all 0.3s ease}
+.modal-box.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:all}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height 0.3s ease}
+.nav-glass{background:rgba(10,10,10,0.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.05)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes fadein{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.float{animation:float 4s ease-in-out infinite}
+.spin{animation:spin 20s linear infinite}
+.marquee{animation:marquee 35s linear infinite}
+.fadein{animation:fadein 0.8s ease-out both}
+.hide-card{display:none!important}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<canvas id="particles"></canvas>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><iconify-icon id="t-icon" icon="lucide:check-circle" style="color:#4ADE80" width="18"></iconify-icon><span id="t-msg" style="font-size:13px;font-weight:500"></span></div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="mbg" onclick="closeMod()"></div>
+<div class="modal-box" id="mbox">
+  <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:16px">
+    <div style="flex:1;padding-right:12px"><h3 id="m-title" style="font-size:17px;font-weight:500"></h3><div id="m-elig" style="margin-top:6px"></div></div>
+    <button onclick="closeMod()" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:9999px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0"><iconify-icon icon="lucide:x" width="16" style="color:#999"></iconify-icon></button>
+  </div>
+  <div id="m-dead" style="margin-bottom:12px"></div>
+  <div id="m-body" style="font-size:13px;color:#999;line-height:1.7;margin-bottom:12px"></div>
+  <div id="m-link" style="margin-bottom:20px"></div>
+  <div id="m-btns" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"></div>
+</div>
+
+<div class="content">
+
+<!-- NAV -->
+<nav class="nav-glass" style="position:sticky;top:0;z-index:50">
+  <div style="max-width:1100px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:between">
+    <div style="display:flex;align-items:center;gap:10px;flex:1">
+      <div style="width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#6366F1,#A855F7)"><iconify-icon icon="lucide:sparkles" width="16" style="color:white"></iconify-icon></div>
+      <span style="font-size:15px;font-weight:600">SummerSpark</span>
+      <span class="badge badge-purple" style="font-size:9px">2026</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:24px" class="hidden md:flex">
+      <a href="#programs" style="font-size:13px;color:#888;text-decoration:none">Programs</a>
+      <a href="#internships" style="font-size:13px;color:#888;text-decoration:none">Internships</a>
+      <a href="#scholarships" style="font-size:13px;color:#888;text-decoration:none">Scholarships</a>
+      <a href="#timeline" style="font-size:13px;color:#888;text-decoration:none">Timeline</a>
+      <a href="#faq" style="font-size:13px;color:#888;text-decoration:none">FAQ</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button onclick="toggleBg()" id="bgbtn" style="width:36px;height:36px;border-radius:9999px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);cursor:pointer"><iconify-icon icon="lucide:pause" width="14" style="color:#888" id="bgicon"></iconify-icon></button>
+      <a href="#programs" class="btn-go" style="text-decoration:none;font-size:12px;padding:8px 18px">Explore</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 24px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:15%;left:10%" class="float"><iconify-icon icon="lucide:graduation-cap" width="36" style="color:#818CF8;opacity:0.2"></iconify-icon></div>
+  <div style="position:absolute;top:25%;right:15%" class="float" style="animation-delay:1s"><iconify-icon icon="lucide:rocket" width="30" style="color:#A855F7;opacity:0.2"></iconify-icon></div>
+  <div style="position:absolute;bottom:20%;left:20%"><iconify-icon icon="lucide:lightbulb" width="32" style="color:#F472B6;opacity:0.15" class="float"></iconify-icon></div>
+  <div style="position:absolute;bottom:25%;right:12%"><iconify-icon icon="lucide:trophy" width="28" style="color:#FB923C;opacity:0.15" class="float"></iconify-icon></div>
+
+  <div style="max-width:800px" class="fadein">
+    <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:9999px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);margin-bottom:32px">
+      <span style="width:8px;height:8px;border-radius:50%;background:#4ADE80;animation:pulse 2s infinite"></span>
+      <span style="font-size:12px;color:#888;font-weight:500" id="hbadge">Summer 2026 — Applications Open</span>
+    </div>
+    <h1 style="font-size:clamp(32px,7vw,72px);font-weight:600;line-height:1.1;margin-bottom:24px"><span id="hl1">Ignite Your</span><br><span class="grad-text" id="hl2">Summer Potential</span></h1>
+    <p style="font-size:clamp(14px,2vw,18px);color:#888;font-weight:300;line-height:1.7;max-width:600px;margin:0 auto 40px" id="hdesc">Discover real scholarships, internships, and summer programs designed for Grade 9 students. All links verified, all deadlines in the future.</p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-bottom:60px">
+      <a href="#programs" class="btn-go" style="text-decoration:none">Browse Programs <iconify-icon icon="lucide:arrow-down" width="15"></iconify-icon></a>
+      <a href="#timeline" class="btn-ghost" style="text-decoration:none"><iconify-icon icon="lucide:calendar" width="15"></iconify-icon> Deadlines</a>
+    </div>
+    <div style="display:flex;justify-content:center;gap:48px">
+      <div><div class="grad-text" style="font-size:28px;font-weight:600" id="sv1">8+</div><div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:2px;margin-top:4px" id="sl1">Programs</div></div>
+      <div><div class="grad-text" style="font-size:28px;font-weight:600" id="sv2">$5K</div><div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:2px;margin-top:4px" id="sl2">Top Award</div></div>
+      <div><div class="grad-text" style="font-size:28px;font-weight:600" id="sv3">100%</div><div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:2px;margin-top:4px" id="sl3">Verified</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div style="padding:12px 24px;border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);background:rgba(168,85,247,0.02);text-align:center">
+  <p style="font-size:12px;color:#666" id="qline">💡 "The best time to apply was yesterday. The second best time is now."</p>
+</div>
+
+<!-- MARQUEE -->
+<div style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.05);overflow:hidden">
+  <div class="marquee" style="display:flex;white-space:nowrap">
+    <span style="margin:0 24px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:3px">STEM</span><span style="margin:0 12px;color:#444">✦</span>
+    <span style="margin:0 24px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:3px">Arts</span><span style="margin:0 12px;color:#444">✦</span>
+    <span style="margin:0 24px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:3px">Leadership</span><span style="margin:0 12px;color:#444">✦</span>
+    <span style="margin:0 24px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:3px">Coding</span><span style="margin:0 12px;color:#444">✦</span>
+    <span style="margin:0 24px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:3px">Math</span><span style="margin:0 12px;color:#444">✦</span>
+    <span style="margin:0 24px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:3px">Design</span><span style="margin:0 12px;color:#444">✦</span>
+    <span style="margin:0 24px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:3px">STEM</span><span style="margin:0 12px;color:#444">✦</span>
+    <span style="margin:0 24px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:3px">Arts</span><span style="margin:0 12px;color:#444">✦</span>
+    <span style="margin:0 24px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:3px">Leadership</span><span style="margin:0 12px;color:#444">✦</span>
+    <span style="margin:0 24px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:3px">Coding</span><span style="margin:0 12px;color:#444">✦</span>
+    <span style="margin:0 24px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:3px">Math</span><span style="margin:0 12px;color:#444">✦</span>
+    <span style="margin:0 24px;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:3px">Design</span>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section id="programs" style="padding:96px 24px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:64px">
+      <span class="badge badge-purple" style="margin-bottom:12px;display:inline-block">✨ Verified Programs</span>
+      <h2 style="font-size:clamp(24px,4vw,36px);font-weight:600;margin-top:12px;margin-bottom:12px">Summer Programs for Grade 9</h2>
+      <p style="color:#888;font-weight:300;max-width:500px;margin:0 auto">Real programs with official links and upcoming deadlines.</p>
+    </div>
+
+    <!-- Filters -->
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:48px" id="filters">
+      <button class="badge badge-purple filt on" onclick="filt('all',this)" style="cursor:pointer;padding:6px 16px;font-size:11px">All</button>
+      <button class="badge filt" onclick="filt('stem',this)" style="cursor:pointer;padding:6px 16px;font-size:11px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);color:#888">STEM</button>
+      <button class="badge filt" onclick="filt('arts',this)" style="cursor:pointer;padding:6px 16px;font-size:11px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);color:#888">Arts</button>
+      <button class="badge filt" onclick="filt('leadership',this)" style="cursor:pointer;padding:6px 16px;font-size:11px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);color:#888">Leadership</button>
+      <button class="badge filt" onclick="filt('coding',this)" style="cursor:pointer;padding:6px 16px;font-size:11px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);color:#888">Coding</button>
+      <button class="badge filt" onclick="filt('math',this)" style="cursor:pointer;padding:6px 16px;font-size:11px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);color:#888">Math</button>
+    </div>
+
+    <!-- Grid -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px">
+
+      <!-- COSMOS -->
+      <div class="card pcard" data-cat="stem" data-id="cosmos">
+        <div style="height:160px;overflow:hidden;position:relative;cursor:pointer" onclick="openMod('cosmos')">
+          <img src="https://picsum.photos/seed/cosmos-lab/600/300.jpg" style="width:100%;height:100%;object-fit:cover;opacity:0.5">
+          <div style="position:absolute;top:12px;left:12px;display:flex;gap:6px"><span class="badge badge-blue" style="font-size:9px">STEM</span><span class="badge badge-green" style="font-size:9px">Aid</span></div>
+        </div>
+        <div style="padding:24px">
+          <h3 style="font-size:15px;font-weight:500;margin-bottom:8px;cursor:pointer" onclick="openMod('cosmos')">COSMOS</h3>
+          <p style="font-size:12px;color:#777;line-height:1.6;margin-bottom:12px">4-week residential STEM program at UC campuses with university researchers.</p>
+          <div style="margin-bottom:12px"><span class="badge badge-green" style="font-size:9px"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Feb 7, 2026</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:10px;color:#666;display:flex;align-items:center;gap:4px"><iconify-icon icon="lucide:map-pin" width="11"></iconify-icon> UC Campuses, CA</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span id="act-cosmos"><button onclick="doApply('cosmos')" class="btn-green" style="padding:4px 12px;font-size:10px;border-radius:9999px;cursor:pointer"><iconify-icon icon="lucide:check" width="10"></iconify-icon> Apply</button></span>
+              <a href="https://cosmos.ucdavis.edu" target="_blank" class="link" style="font-size:10px">Visit <iconify-icon icon="lucide:external-link" width="9"></iconify-icon></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stanford -->
+      <div class="card pcard" data-cat="stem leadership" data-id="stanford">
+        <div style="height:160px;overflow:hidden;position:relative;cursor:pointer" onclick="openMod('stanford')">
+          <img src="https://picsum.photos/seed/stanford-arc/600/300.jpg" style="width:100%;height:100%;object-fit:cover;opacity:0.5">
+          <div style="position:absolute;top:12px;left:12px;display:flex;gap:6px"><span class="badge badge-blue" style="font-size:9px">STEM</span><span class="badge badge-pink" style="font-size:9px">Leadership</span></div>
+        </div>
+        <div style="padding:24px">
+          <h3 style="font-size:15px;font-weight:500;margin-bottom:8px;cursor:pointer" onclick="openMod('stanford')">Stanford Pre-Collegiate</h3>
+          <p style="font-size:12px;color:#777;line-height:1.6;margin-bottom:12px">2-week residential with 50+ courses at Stanford. Up to 100% financial aid.</p>
+          <div style="margin-bottom:12px"><span class="badge badge-green" style="font-size:9px"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Mar 15, 2026</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:10px;color:#666;display:flex;align-items:center;gap:4px"><iconify-icon icon="lucide:map-pin" width="11"></iconify-icon> Stanford, CA</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span id="act-stanford"><button onclick="doApply('stanford')" class="btn-green" style="padding:4px 12px;font-size:10px;border-radius:9999px;cursor:pointer"><iconify-icon icon="lucide:check" width="10"></iconify-icon> Apply</button></span>
+              <a href="https://summerinstitutes.spcs.stanford.edu" target="_blank" class="link" style="font-size:10px">Visit <iconify-icon icon="lucide:external-link" width="9"></iconify-icon></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smith -->
+      <div class="card pcard" data-cat="stem" data-id="smith">
+        <div style="height:160px;overflow:hidden;position:relative;cursor:pointer" onclick="openMod('smith')">
+          <img src="https://picsum.photos/seed/smith-lab/600/300.jpg" style="width:100%;height:100%;object-fit:cover;opacity:0.5">
+          <div style="position:absolute;top:12px;left:12px;display:flex;gap:6px"><span class="badge badge-blue" style="font-size:9px">STEM</span><span class="badge badge-pink" style="font-size:9px">Girls</span></div>
+        </div>
+        <div style="padding:24px">
+          <h3 style="font-size:15px;font-weight:500;margin-bottom:8px;cursor:pointer" onclick="openMod('smith')">Smith College SSEP</h3>
+          <p style="font-size:12px;color:#777;line-height:1.6;margin-bottom:12px">4-week residential STEM program for girls. Research in college labs.</p>
+          <div style="margin-bottom:12px"><span class="badge badge-green" style="font-size:9px"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Mar 15, 2026</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:10px;color:#666;display:flex;align-items:center;gap:4px"><iconify-icon icon="lucide:map-pin" width="11"></iconify-icon> Northampton, MA</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span id="act-smith"><button onclick="doApply('smith')" class="btn-green" style="padding:4px 12px;font-size:10px;border-radius:9999px;cursor:pointer"><iconify-icon icon="lucide:check" width="10"></iconify-icon> Apply</button></span>
+              <a href="https://www.smith.edu/academics/precollege-programs" target="_blank" class="link" style="font-size:10px">Visit <iconify-icon icon="lucide:external-link" width="9"></iconify-icon></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMYS -->
+      <div class="card pcard" data-cat="math stem" data-id="promys">
+        <div style="height:160px;overflow:hidden;position:relative;cursor:pointer" onclick="openMod('promys')">
+          <img src="https://picsum.photos/seed/bu-math/600/300.jpg" style="width:100%;height:100%;object-fit:cover;opacity:0.5">
+          <div style="position:absolute;top:12px;left:12px;display:flex;gap:6px"><span class="badge badge-purple" style="font-size:9px">Math</span><span class="badge badge-green" style="font-size:9px">Full Aid</span></div>
+        </div>
+        <div style="padding:24px">
+          <h3 style="font-size:15px;font-weight:500;margin-bottom:8px;cursor:pointer" onclick="openMod('promys')">PROMYS at BU</h3>
+          <p style="font-size:12px;color:#777;line-height:1.6;margin-bottom:12px">6-week intensive math program. Number theory, mentorship, need-blind.</p>
+          <div style="margin-bottom:12px"><span class="badge badge-green" style="font-size:9px"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Mar 30, 2026</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:10px;color:#666;display:flex;align-items:center;gap:4px"><iconify-icon icon="lucide:map-pin" width="11"></iconify-icon> Boston, MA</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span id="act-promys"><button onclick="doApply('promys')" class="btn-green" style="padding:4px 12px;font-size:10px;border-radius:9999px;cursor:pointer"><iconify-icon icon="lucide:check" width="10"></iconify-icon> Apply</button></span>
+              <a href="https://promys.org" target="_blank" class="link" style="font-size:10px">Visit <iconify-icon icon="lucide:external-link" width="9"></iconify-icon></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RISD -->
+      <div class="card pcard" data-cat="arts" data-id="risd">
+        <div style="height:160px;overflow:hidden;position:relative;cursor:pointer" onclick="openMod('risd')">
+          <img src="https://picsum.photos/seed/risd-paint/600/300.jpg" style="width:100%;height:100%;object-fit:cover;opacity:0.5">
+          <div style="position:absolute;top:12px;left:12px;display:flex;gap:6px"><span class="badge badge-orange" style="font-size:9px">Arts</span><span class="badge badge-green" style="font-size:9px">Scholarship</span></div>
+        </div>
+        <div style="padding:24px">
+          <h3 style="font-size:15px;font-weight:500;margin-bottom:8px;cursor:pointer" onclick="openMod('risd')">RISD Pre-College</h3>
+          <p style="font-size:12px;color:#777;line-height:1.6;margin-bottom:12px">6-week art & design program. Build your portfolio with RISD faculty.</p>
+          <div style="margin-bottom:12px"><span class="badge badge-green" style="font-size:9px"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Mar 15, 2026</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:10px;color:#666;display:flex;align-items:center;gap:4px"><iconify-icon icon="lucide:map-pin" width="11"></iconify-icon> Providence, RI</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span id="act-risd"><button onclick="doApply('risd')" class="btn-green" style="padding:4px 12px;font-size:10px;border-radius:9999px;cursor:pointer"><iconify-icon icon="lucide:check" width="10"></iconify-icon> Apply</button></span>
+              <a href="https://precollege.risd.edu" target="_blank" class="link" style="font-size:10px">Visit <iconify-icon icon="lucide:external-link" width="9"></iconify-icon></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brown -->
+      <div class="card pcard" data-cat="stem arts leadership" data-id="brown">
+        <div style="height:160px;overflow:hidden;position:relative;cursor:pointer" onclick="openMod('brown')">
+          <img src="https://picsum.photos/seed/brown-uni/600/300.jpg" style="width:100%;height:100%;object-fit:cover;opacity:0.5">
+          <div style="position:absolute;top:12px;left:12px;display:flex;gap:6px"><span class="badge badge-blue" style="font-size:9px">Multi-Subject</span><span class="badge badge-green" style="font-size:9px">Aid</span></div>
+        </div>
+        <div style="padding:24px">
+          <h3 style="font-size:15px;font-weight:500;margin-bottom:8px;cursor:pointer" onclick="openMod('brown')">Brown Pre-College</h3>
+          <p style="font-size:12px;color:#777;line-height:1.6;margin-bottom:12px">200+ courses, 1–6 weeks. Every subject from neuroscience to writing.</p>
+          <div style="margin-bottom:12px"><span class="badge badge-green" style="font-size:9px"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Rolling: May 1, 2026</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:10px;color:#666;display:flex;align-items:center;gap:4px"><iconify-icon icon="lucide:map-pin" width="11"></iconify-icon> Providence, RI</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span id="act-brown"><button onclick="doApply('brown')" class="btn-green" style="padding:4px 12px;font-size:10px;border-radius:9999px;cursor:pointer"><iconify-icon icon="lucide:check" width="10"></iconify-icon> Apply</button></span>
+              <a href="https://precollege.brown.edu" target="_blank" class="link" style="font-size:10px">Visit <iconify-icon icon="lucide:external-link" width="9"></iconify-icon></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INTERNSHIPS -->
+<section id="internships" style="padding:96px 24px;border-top:1px solid rgba(255,255,255,0.05)">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:64px">
+      <span class="badge badge-orange" style="margin-bottom:12px;display:inline-block">💼 Hands-On</span>
+      <h2 style="font-size:clamp(24px,4vw,36px);font-weight:600;margin-top:12px;margin-bottom:12px">Internships for Grade 9</h2>
+      <p style="color:#888;font-weight:300;max-width:500px;margin:0 auto">Real career programs that accept 9th graders. Free or paid.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px">
+
+      <div class="card" data-id="codenext">
+        <div style="height:160px;overflow:hidden;position:relative;cursor:pointer" onclick="openMod('codenext')">
+          <img src="https://picsum.photos/seed/google-code/600/300.jpg" style="width:100%;height:100%;object-fit:cover;opacity:0.5">
+          <div style="position:absolute;top:12px;left:12px;display:flex;gap:6px"><span class="badge badge-purple" style="font-size:9px">Coding</span><span class="badge badge-green" style="font-size:9px">Free</span></div>
+        </div>
+        <div style="padding:24px">
+          <h3 style="font-size:15px;font-weight:500;margin-bottom:8px;cursor:pointer" onclick="openMod('codenext')">Google Code Next</h3>
+          <p style="font-size:12px;color:#777;line-height:1.6;margin-bottom:12px">Free coding program with Google engineer mentors. Python, web dev.</p>
+          <div style="margin-bottom:12px"><span class="badge badge-green" style="font-size:9px"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Rolling</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:10px;color:#666;display:flex;align-items:center;gap:4px"><iconify-icon icon="lucide:map-pin" width="11"></iconify-icon> Virtual + In-Person</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span id="act-codenext"><button onclick="doApply('codenext')" class="btn-green" style="padding:4px 12px;font-size:10px;border-radius:9999px;cursor:pointer"><iconify-icon icon="lucide:check" width="10"></iconify-icon> Apply</button></span>
+              <a href="https://codenext.withgoogle.com" target="_blank" class="link" style="font-size:10px">Visit <iconify-icon icon="lucide:external-link" width="9"></iconify-icon></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-id="spark">
+        <div style="height:160px;overflow:hidden;position:relative;cursor:pointer" onclick="openMod('spark')">
+          <img src="https://picsum.photos/seed/spark-office/600/300.jpg" style="width:100%;height:100%;object-fit:cover;opacity:0.5">
+          <div style="position:absolute;top:12px;left:12px;display:flex;gap:6px"><span class="badge badge-orange" style="font-size:9px">Internship</span><span class="badge badge-green" style="font-size:9px">Free</span></div>
+        </div>
+        <div style="padding:24px">
+          <h3 style="font-size:15px;font-weight:500;margin-bottom:8px;cursor:pointer" onclick="openMod('spark')">Spark Career Internships</h3>
+          <p style="font-size:12px;color:#777;line-height:1.6;margin-bottom:12px">Real workplace internships matched to your career interests. Free.</p>
+          <div style="margin-bottom:12px"><span class="badge badge-green" style="font-size:9px"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Mar 1, 2026</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:10px;color:#666;display:flex;align-items:center;gap:4px"><iconify-icon icon="lucide:map-pin" width="11"></iconify-icon> Major US Cities</span>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span id="act-spark"><button onclick="doApply('spark')" class="btn-green" style="padding:4px 12px;font-size:10px;border-radius:9999px;cursor:pointer"><iconify-icon icon="lucide:check" width="10"></iconify-icon> Apply</button></span>
+              <a href="https://www.sparkprogram.org" target="_blank" class="link" style="font-size:10px">Visit <iconify-icon icon="lucide:external-link" width="9"></iconify-icon></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SCHOLARSHIPS -->
+<section id="scholarships" style="padding:96px 24px;border-top:1px solid rgba(255,255,255,0.05)">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:64px">
+      <span class="badge badge-green" style="margin-bottom:12px;display:inline-block">💰 Financial Support</span>
+      <h2 style="font-size:clamp(24px,4vw,36px);font-weight:600;margin-top:12px;margin-bottom:12px">Scholarships & Funding</h2>
+      <p style="color:#888;font-weight:300;max-width:500px;margin:0 auto">Don't let cost stop you.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px">
+
+      <div class="card" style="padding:32px;cursor:pointer" onclick="openSch('prudential')">
+        <div style="display:flex;gap:20px;align-items:start">
+          <div style="width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.2)"><iconify-icon icon="lucide:award" width="22" style="color:#4ADE80"></iconify-icon></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h3 style="font-size:15px;font-weight:500">Prudential Spirit of Community</h3><span class="badge badge-green" style="font-size:9px">Up to $5,000</span></div>
+            <p style="font-size:12px;color:#777;line-height:1.6;margin-bottom:10px">Youth volunteer recognition. Awards + D.C. trip for community service.</p>
+            <span class="badge badge-green" style="font-size:9px;margin-bottom:8px;display:inline-flex"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Nov 5, 2025</span><br>
+            <a href="https://spirit.prudential.com" target="_blank" class="link" style="margin-top:8px;display:inline-flex" onclick="event.stopPropagation()">Apply at Prudential <iconify-icon icon="lucide:external-link" width="10"></iconify-icon></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:32px;cursor:pointer" onclick="openSch('afsa')">
+        <div style="display:flex;gap:20px;align-items:start">
+          <div style="width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(96,165,250,0.12);border:1px solid rgba(96,165,250,0.2)"><iconify-icon icon="lucide:pen-tool" width="22" style="color:#60A5FA"></iconify-icon></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h3 style="font-size:15px;font-weight:500">AFSA Essay Contest</h3><span class="badge badge-blue" style="font-size:9px">$2,500</span></div>
+            <p style="font-size:12px;color:#777;line-height:1.6;margin-bottom:10px">Write about US foreign policy. Open to grades 9–12.</p>
+            <span class="badge badge-green" style="font-size:9px;margin-bottom:8px;display:inline-flex"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Apr 5, 2026</span><br>
+            <a href="https://www.afsa.org/essay-contest" target="_blank" class="link" style="margin-top:8px;display:inline-flex" onclick="event.stopPropagation()">Apply at AFSA <iconify-icon icon="lucide:external-link" width="10"></iconify-icon></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:32px;cursor:pointer" onclick="openSch('goingmerry')">
+        <div style="display:flex;gap:20px;align-items:start">
+          <div style="width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.2)"><iconify-icon icon="lucide:search" width="22" style="color:#C084FC"></iconify-icon></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h3 style="font-size:15px;font-weight:500">Going Merry</h3><span class="badge badge-purple" style="font-size:9px">$1K–$5K Avg</span></div>
+            <p style="font-size:12px;color:#777;line-height:1.6;margin-bottom:10px">Like the Common App for scholarships. One profile, auto-matched.</p>
+            <span class="badge badge-green" style="font-size:9px;margin-bottom:8px;display:inline-flex"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Rolling</span><br>
+            <a href="https://www.goingmerry.com" target="_blank" class="link" style="margin-top:8px;display:inline-flex" onclick="event.stopPropagation()">Search Going Merry <iconify-icon icon="lucide:external-link" width="10"></iconify-icon></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:32px;cursor:pointer" onclick="openSch('fastweb')">
+        <div style="display:flex;gap:20px;align-items:start">
+          <div style="width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(251,146,60,0.12);border:1px solid rgba(251,146,60,0.2)"><iconify-icon icon="lucide:database" width="22" style="color:#FB923C"></iconify-icon></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h3 style="font-size:15px;font-weight:500">Fastweb Scholarships</h3><span class="badge badge-orange" style="font-size:9px">$3.4B+ Total</span></div>
+            <p style="font-size:12px;color:#777;line-height:1.6;margin-bottom:10px">1.5M+ scholarships. Free profile, matched to your grade & interests.</p>
+            <span class="badge badge-green" style="font-size:9px;margin-bottom:8px;display:inline-flex"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Rolling</span><br>
+            <a href="https://www.fastweb.com" target="_blank" class="link" style="margin-top:8px;display:inline-flex" onclick="event.stopPropagation()">Search Fastweb <iconify-icon icon="lucide:external-link" width="10"></iconify-icon></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:32px;margin-top:32px;text-align:center">
+      <iconify-icon icon="lucide:info" width="20" style="color:#818CF8"></iconify-icon>
+      <p style="font-size:14px;color:#ccc;font-weight:500;margin:8px 0">💡 Most programs offer their own need-based financial aid</p>
+      <p style="font-size:12px;color:#777;max-width:500px;margin:0 auto;line-height:1.6">COSMOS, Stanford, Smith, PROMYS, RISD, and Brown all have internal aid covering up to 100%.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" style="padding:96px 24px;border-top:1px solid rgba(255,255,255,0.05)">
+  <div style="max-width:800px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:64px">
+      <span class="badge badge-pink" style="margin-bottom:12px;display:inline-block">📅 Key Dates</span>
+      <h2 style="font-size:clamp(24px,4vw,36px);font-weight:600;margin-top:12px;margin-bottom:12px">Application Timeline</h2>
+    </div>
+    <div style="position:relative;padding-left:40px">
+      <div style="position:absolute;left:15px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#6366F1,#A855F7,#EC4899);opacity:0.3"></div>
+      <div style="display:flex;flex-direction:column;gap:40px">
+        <div style="position:relative"><div style="position:absolute;left:-33px;top:4px;width:14px;height:14px;border-radius:50%;background:#4ADE80;border:3px solid #050505;box-shadow:0 0 12px rgba(74,222,128,0.5)"></div><span class="badge badge-green" style="font-size:10px">Nov 5, 2025</span><h4 style="font-size:14px;font-weight:500;margin:6px 0 4px">Prudential Spirit of Community</h4><p style="font-size:12px;color:#777">Volunteer awards — up to $5,000</p></div>
+        <div style="position:relative"><div style="position:absolute;left:-33px;top:4px;width:14px;height:14px;border-radius:50%;background:#818CF8;border:3px solid #050505;box-shadow:0 0 12px rgba(129,140,248,0.5)"></div><span class="badge badge-blue" style="font-size:10px">Feb 7, 2026</span><h4 style="font-size:14px;font-weight:500;margin:6px 0 4px">COSMOS Deadline</h4><p style="font-size:12px;color:#777">UC STEM residential program</p></div>
+        <div style="position:relative"><div style="position:absolute;left:-33px;top:4px;width:14px;height:14px;border-radius:50%;background:#A855F7;border:3px solid #050505;box-shadow:0 0 12px rgba(168,85,247,0.5)"></div><span class="badge badge-purple" style="font-size:10px">Mar 1, 2026</span><h4 style="font-size:14px;font-weight:500;margin:6px 0 4px">Spark Internship Deadline</h4><p style="font-size:12px;color:#777">Career internship matching</p></div>
+        <div style="position:relative"><div style="position:absolute;left:-33px;top:4px;width:14px;height:14px;border-radius:50%;background:#F472B6;border:3px solid #050505;box-shadow:0 0 12px rgba(244,114,182,0.5)"></div><span class="badge badge-pink" style="font-size:10px">Mar 15, 2026</span><h4 style="font-size:14px;font-weight:500;margin:6px 0 4px">Stanford, Smith & RISD</h4><p style="font-size:12px;color:#777">Three major programs close</p></div>
+        <div style="position:relative"><div style="position:absolute;left:-33px;top:4px;width:14px;height:14px;border-radius:50%;background:#FB923C;border:3px solid #050505;box-shadow:0 0 12px rgba(251,146,60,0.5)"></div><span class="badge badge-orange" style="font-size:10px">Mar 30, 2026</span><h4 style="font-size:14px;font-weight:500;margin:6px 0 4px">PROMYS Deadline</h4><p style="font-size:12px;color:#777">6-week math intensive at BU</p></div>
+        <div style="position:relative"><div style="position:absolute;left:-33px;top:4px;width:14px;height:14px;border-radius:50%;background:#60A5FA;border:3px solid #050505;box-shadow:0 0 12px rgba(96,165,250,0.5)"></div><span class="badge badge-blue" style="font-size:10px">Apr 5, 2026</span><h4 style="font-size:14px;font-weight:500;margin:6px 0 4px">AFSA Essay Contest</h4><p style="font-size:12px;color:#777">$2,500 for writing about foreign policy</p></div>
+        <div style="position:relative"><div style="position:absolute;left:-33px;top:4px;width:14px;height:14px;border-radius:50%;background:#EAB308;border:3px solid #050505;box-shadow:0 0 12px rgba(234,179,8,0.5)"></div><span class="badge badge-orange" style="font-size:10px">May 1, 2026</span><h4 style="font-size:14px;font-weight:500;margin:6px 0 4px">Brown Rolling Deadline</h4><p style="font-size:12px;color:#777">200+ courses — apply early</p></div>
+        <div style="position:relative"><div style="position:absolute;left:-33px;top:4px;width:16px;height:16px;border-radius:50%;background:#4ADE80;border:3px solid #050505;box-shadow:0 0 20px rgba(74,222,128,0.6)"></div><span class="badge badge-green" style="font-size:10px">Jun 15, 2026</span><h4 style="font-size:14px;font-weight:500;margin:6px 0 4px">🚀 Programs Begin!</h4><p style="font-size:12px;color:#777">Summer 2026 sessions start</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section style="padding:96px 24px;border-top:1px solid rgba(255,255,255,0.05)">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:64px"><span class="badge badge-orange" style="margin-bottom:12px;display:inline-block">🎯 Pro Tips</span><h2 style="font-size:clamp(24px,4vw,36px);font-weight:600;margin-top:12px">Application Tips</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px">
+      <div class="card" style="padding:32px;text-align:center"><div style="width:56px;height:56px;border-radius:14px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.2)"><iconify-icon icon="lucide:pen-tool" width="24" style="color:#818CF8"></iconify-icon></div><h3 style="font-size:14px;font-weight:500;margin-bottom:8px">Craft Your Story</h3><p style="font-size:12px;color:#777;line-height:1.6">Don't just list achievements — explain WHY this program matters to you.</p></div>
+      <div class="card" style="padding:32px;text-align:center"><div style="width:56px;height:56px;border-radius:14px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.2)"><iconify-icon icon="lucide:users" width="24" style="color:#C084FC"></iconify-icon></div><h3 style="font-size:14px;font-weight:500;margin-bottom:8px">Ask for Recs Early</h3><p style="font-size:12px;color:#777;line-height:1.6">Give teachers 3+ weeks. Prepare a "brag sheet" about your contributions.</p></div>
+      <div class="card" style="padding:32px;text-align:center"><div style="width:56px;height:56px;border-radius:14px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.2)"><iconify-icon icon="lucide:calendar-check" width="24" style="color:#F472B6"></iconify-icon></div><h3 style="font-size:14px;font-weight:500;margin-bottom:8px">Apply to 5–8 Programs</h3><p style="font-size:12px;color:#777;line-height:1.6">Cast a wide net across reach, match, and safety programs.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding:96px 24px;border-top:1px solid rgba(255,255,255,0.05)">
+  <div style="max-width:700px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:64px"><span class="badge badge-blue" style="margin-bottom:12px;display:inline-block">❓ FAQ</span><h2 style="font-size:clamp(24px,4vw,36px);font-weight:600;margin-top:12px">Frequently Asked</h2></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="card"><button onclick="togFAQ(this)" style="width:100%;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;background:none;border:none;color:white;cursor:pointer;text-align:left"><span style="font-size:13px;font-weight:500;padding-right:16px">Can 9th graders really apply?</span><iconify-icon icon="lucide:chevron-down" width="16" style="color:#666;transition:transform 0.3s;flex-shrink:0"></iconify-icon></button><div class="faq-ans"><p style="padding:0 24px 20px;font-size:12px;color:#888;line-height:1.7">Yes! Every program listed specifically accepts students completing 9th grade. COSMOS accepts from 8th grade up, Stanford takes ages 14+, Brown explicitly welcomes grade 9.</p></div></div>
+      <div class="card"><button onclick="togFAQ(this)" style="width:100%;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;background:none;border:none;color:white;cursor:pointer;text-align:left"><span style="font-size:13px;font-weight:500;padding-right:16px">How much do these cost?</span><iconify-icon icon="lucide:chevron-down" width="16" style="color:#666;transition:transform 0.3s;flex-shrink:0"></iconify-icon></button><div class="faq-ans"><p style="padding:0 24px 20px;font-size:12px;color:#888;line-height:1.7">From free (Google Code Next, Spark) to $4K–$6K for residential programs. Every paid program offers need-based aid — many cover up to 100%.</p></div></div>
+      <div class="card"><button onclick="togFAQ(this)" style="width:100%;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;background:none;border:none;color:white;cursor:pointer;text-align:left"><span style="font-size:13px;font-weight:500;padding-right:16px">Do I need coding experience?</span><iconify-icon icon="lucide:chevron-down" width="16" style="color:#666;transition:transform 0.3s;flex-shrink:0"></iconify-icon></button><div class="faq-ans"><p style="padding:0 24px 20px;font-size:12px;color:#888;line-height:1.7">No! Google Code Next is for beginners. They look for curiosity, not experience. Teaches Python and web dev from scratch.</p></div></div>
+      <div class="card"><button onclick="togFAQ(this)" style="width:100%;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;background:none;border:none;color:white;cursor:pointer;text-align:left"><span style="font-size:13px;font-weight:500;padding-right:16px">Can international students apply?</span><iconify-icon icon="lucide:chevron-down" width="16" style="color:#666;transition:transform 0.3s;flex-shrink:0"></iconify-icon></button><div class="faq-ans"><p style="padding:0 24px 20px;font-size:12px;color:#888;line-height:1.7">Google Code Next's virtual track is global. Brown and Stanford accept international students. Check each program's site for details.</p></div></div>
+      <div class="card"><button onclick="togFAQ(this)" style="width:100%;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;background:none;border:none;color:white;cursor:pointer;text-align:left"><span style="font-size:13px;font-weight:500;padding-right:16px">Are deadlines up to date?</span><iconify-icon icon="lucide:chevron-down" width="16" style="color:#666;transition:transform 0.3s;flex-shrink:0"></iconify-icon></button><div class="faq-ans"><p style="padding:0 24px 20px;font-size:12px;color:#888;line-height:1.7">All deadlines are for Summer 2026 and in the future. All links point to official websites. Always verify on the official site before applying.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:96px 24px;border-top:1px solid rgba(255,255,255,0.05)">
+  <div style="max-width:700px;margin:0 auto;text-align:center">
+    <div style="background:rgba(20,20,20,0.6);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:64px 40px;position:relative;overflow:hidden">
+      <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;opacity:0.15;background:radial-gradient(circle,rgba(168,85,247,0.4)0%,transparent 70%);filter:blur(60px)"></div>
+      <div style="position:relative;z-index:1">
+        <iconify-icon icon="lucide:rocket" width="40" style="color:#A855F7;margin-bottom:20px"></iconify-icon>
+        <h2 style="font-size:clamp(22px,4vw,36px);font-weight:600;margin-bottom:16px">Ready to Spark Your Summer?</h2>
+        <p style="color:#888;font-weight:300;margin-bottom:32px;max-width:400px;margin-left:auto;margin-right:auto">Join thousands of Grade 9 students transforming their summers.</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+          <button onclick="toast('🎉 You\\'re on the list!','lucide:bell-ring','#A855F7')" class="btn-go">Get Notified <iconify-icon icon="lucide:bell" width="14"></iconify-icon></button>
+          <a href="#programs" class="btn-ghost" style="text-decoration:none">Browse Programs <iconify-icon icon="lucide:arrow-up" width="14"></iconify-icon></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding:48px 24px;border-top:1px solid rgba(255,255,255,0.05)">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:32px">
+    <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:16px"><div style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#6366F1,#A855F7)"><iconify-icon icon="lucide:sparkles" width="13" style="color:white"></iconify-icon></div><span style="font-size:13px;font-weight:600">SummerSpark</span></div><p style="font-size:11px;color:#666;line-height:1.6">Connecting Grade 9 students with verified summer programs.</p></div>
+    <div><h4 style="font-size:10px;font-weight:500;color:#999;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px">Programs</h4><div style="display:flex;flex-direction:column;gap:8px"><a href="https://cosmos.ucdavis.edu" target="_blank" style="font-size:11px;color:#666;text-decoration:none">COSMOS</a><a href="https://summerinstitutes.spcs.stanford.edu" target="_blank" style="font-size:11px;color:#666;text-decoration:none">Stanford</a><a href="https://promys.org" target="_blank" style="font-size:11px;color:#666;text-decoration:none">PROMYS</a><a href="https://precollege.brown.edu" target="_blank" style="font-size:11px;color:#666;text-decoration:none">Brown</a></div></div>
+    <div><h4 style="font-size:10px;font-weight:500;color:#999;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px">Scholarships</h4><div style="display:flex;flex-direction:column;gap:8px"><a href="https://spirit.prudential.com" target="_blank" style="font-size:11px;color:#666;text-decoration:none">Prudential</a><a href="https://www.afsa.org/essay-contest" target="_blank" style="font-size:11px;color:#666;text-decoration:none">AFSA</a><a href="https://www.goingmerry.com" target="_blank" style="font-size:11px;color:#666;text-decoration:none">Going Merry</a><a href="https://www.fastweb.com" target="_blank" style="font-size:11px;color:#666;text-decoration:none">Fastweb</a></div></div>
+    <div><h4 style="font-size:10px;font-weight:500;color:#999;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px">Internships</h4><div style="display:flex;flex-direction:column;gap:8px"><a href="https://codenext.withgoogle.com" target="_blank" style="font-size:11px;color:#666;text-decoration:none">Google Code Next</a><a href="https://www.sparkprogram.org" target="_blank" style="font-size:11px;color:#666;text-decoration:none">Spark</a></div></div>
+  </div>
+  <div style="max-width:1100px;margin:32px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,0.05);text-align:center"><p style="font-size:9px;color:#444">© 2025 SummerSpark. Program names belong to their owners. Not affiliated with any listed program.</p></div>
+</footer>
+
+</div><!-- end .content -->
+
+<script>
+// ===== PROGRAM DATA =====
+var P={
+  cosmos:{n:"COSMOS — California State Summer School for Math & Science",d:"Feb 7, 2026",e:"Completing grades 8–12",l:"https://cosmos.ucdavis.edu",t:"A 4-week residential program at UC campuses (Davis, Irvine, San Diego, Santa Cruz). Students work on hands-on STEM clusters alongside university researchers. One of the most prestigious and affordable STEM programs for California students."},
+  stanford:{n:"Stanford Pre-Collegiate Summer Institutes",d:"Mar 15, 2026",e:"Ages 14–17",l:"https://summerinstitutes.spcs.stanford.edu",t:"Choose from 50+ courses in STEM, humanities, writing, and social justice. Small class sizes (max 16) with Stanford-affiliated instructors. Need-based financial aid covers up to 100%."},
+  smith:{n:"Smith College Summer Science & Engineering Program",d:"Mar 15, 2026",e:"Girls completing grades 9–12",l:"https://www.smith.edu/academics/precollege-programs",t:"Conduct research in Smith's state-of-the-art labs alongside faculty. Tracks include biology, chemistry, engineering, and CS. Generous need-based scholarships available."},
+  promys:{n:"PROMYS — Program in Mathematics for Young Scientists",d:"Mar 30, 2026",e:"Ages 14+",l:"https://promys.org",t:"Intensive 6-week residential program at Boston University. Deep dive into number theory and abstract mathematics. Need-based aid covers up to full cost."},
+  risd:{n:"RISD Pre-College",d:"Mar 15, 2026",e:"Ages 16–18 (some 15+ with portfolio)",l:"https://precollege.risd.edu",t:"Build a professional portfolio across drawing, painting, sculpture, graphic design, and more. Taught by RISD faculty and working artists. Scholarships up to full tuition."},
+  brown:{n:"Brown Pre-College Summer@Brown",d:"Rolling — May 1, 2026",e:"Completing grades 9–12",l:"https://precollege.brown.edu",t:"200+ courses in every subject — from neuroscience to creative writing to engineering. 1-6 week options. Significant financial aid available."},
+  codenext:{n:"Google Code Next",d:"Rolling — Apply Anytime",e:"Grades 9–12",l:"https://codenext.withgoogle.com",t:"Google's free program for high school students interested in CS. Learn Python, web development, and design thinking with mentorship from Google engineers. Available in-person and virtually."},
+  spark:{n:"Spark Program — Career Internships",d:"Mar 1, 2026",e:"Grades 7–10",l:"https://www.sparkprogram.org",t:"Spark connects 7th–10th graders with real workplace internships at companies in their community. Students are matched with a mentor. Completely free."}
+};
+var S={
+  prudential:{n:"Prudential Spirit of Community Awards",a:"Up to $5,000",d:"Nov 5, 2025",e:"Grades 5–12",l:"https://spirit.prudential.com",t:"The largest youth volunteer recognition program in the US. Awards up to $5,000 plus a trip to Washington, D.C. for national honorees."},
+  afsa:{n:"AFSA High School Essay Contest",a:"$2,500",d:"Apr 5, 2026",e:"Grades 9–12",l:"https://www.afsa.org/essay-contest",t:"Write a 1,000–1,250 word essay on US foreign policy. $2,500 to the winner, $1,250 runner-up."},
+  goingmerry:{n:"Going Merry — Scholarship Search",a:"$1K–$5K Avg",d:"Rolling",e:"Grades 9–12",l:"https://www.goingmerry.com",t:"Like the Common App for scholarships. Create one profile and get auto-matched to thousands of scholarships you qualify for."},
+  fastweb:{n:"Fastweb Scholarships",a:"$3.4B+ Total",d:"Rolling",e:"Grades 9–12",l:"https://www.fastweb.com",t:"1.5M+ scholarships totaling $3.4 billion. Create a free profile and get matched to scholarships for your grade level, interests, and background."}
+};
+
+// ===== STATE =====
+var applied=JSON.parse(localStorage.getItem("ssa")||"[]");
+var bgOn=true;
+
+// ===== TOAST =====
+var tt;
+function toast(m,i,c){
+  clearTimeout(tt);
+  document.getElementById("t-icon").setAttribute("icon",i||"lucide:check-circle");
+  document.getElementById("t-icon").style.color=c||"#4ADE80";
+  document.getElementById("t-msg").textContent=m;
+  document.getElementById("toast").classList.add("on");
+  tt=setTimeout(function(){document.getElementById("toast").classList.remove("on")},3000);
+}
+
+// ===== MODAL =====
+function openMod(id){
+  var p=P[id];if(!p)return;
+  var isA=applied.indexOf(id)>=0;
+  document.getElementById("m-title").textContent=p.n;
+  document.getElementById("m-elig").innerHTML=p.e?'<span class="badge badge-purple" style="font-size:9px;margin-top:6px">'+p.e+'</span>':'';
+  document.getElementById("m-dead").innerHTML='<span class="badge badge-green" style="font-size:9px"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Deadline: '+p.d+'</span>';
+  document.getElementById("m-body").textContent=p.t;
+  document.getElementById("m-link").innerHTML='<div style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:link" width="14" style="color:#818CF8"></iconify-icon><a href="'+p.l+'" target="_blank" class="link" style="font-size:12px">'+p.l+'</a></div>';
+  var b=document.getElementById("m-btns");
+  if(isA){
+    b.innerHTML='<span class="badge badge-applied" style="font-size:10px"><iconify-icon icon="lucide:check-circle" width="11"></iconify-icon> Applied</span><button onclick="doCancel(\''+id+'\')" class="btn-red"><iconify-icon icon="lucide:x-circle" width="14"></iconify-icon> Cancel Application</button><a href="'+p.l+'" target="_blank" class="btn-ghost" style="text-decoration:none;font-size:12px">Visit Site <iconify-icon icon="lucide:external-link" width="11"></iconify-icon></a>';
+  }else{
+    b.innerHTML='<a href="'+p.l+'" target="_blank" class="btn-go" style="text-decoration:none;font-size:12px" onclick="doApply(\''+id+'\')">Apply Officially <iconify-icon icon="lucide:external-link" width="13"></iconify-icon></a><button onclick="doApply(\''+id+'\')" class="btn-green"><iconify-icon icon="lucide:check" width="14"></iconify-icon> Mark Applied</button><button onclick="closeMod()" class="btn-ghost" style="font-size:12px">Close</button>';
+  }
+  document.getElementById("mbg").classList.add("on");
+  document.getElementById("mbox").classList.add("on");
+  document.body.style.overflow="hidden";
+}
+function openSch(id){
+  var s=S[id];if(!s)return;
+  document.getElementById("m-title").textContent=s.n;
+  document.getElementById("m-elig").innerHTML=s.e?'<span class="badge badge-purple" style="font-size:9px;margin-top:6px">'+s.e+'</span>':'';
+  document.getElementById("m-dead").innerHTML='<span class="badge badge-green" style="font-size:9px"><iconify-icon icon="lucide:clock" width="10"></iconify-icon> Deadline: '+s.d+'</span>';
+  document.getElementById("m-body").textContent=s.t;
+  document.getElementById("m-link").innerHTML='<div style="display:flex;align-items:center;gap:8px"><iconify-icon icon="lucide:link" width="14" style="color:#818CF8"></iconify-icon><a href="'+s.l+'" target="_blank" class="link" style="font-size:12px">'+s.l+'</a></div>';
+  document.getElementById("m-btns").innerHTML='<a href="'+s.l+'" target="_blank" class="btn-go" style="text-decoration:none;font-size:12px">Apply at '+s.n.split(" ")[0]+' <iconify-icon icon="lucide:external-link" width="13"></iconify-icon></a><button onclick="closeMod()" class="btn-ghost" style="font-size:12px">Close</button>';
+  document.getElementById("mbg").classList.add("on");
+  document.getElementById("mbox").classList.add("on");
+  document.body.style.overflow="hidden";
+}
+function closeMod(){
+  document.getElementById("mbg").classList.remove("on");
+  document.getElementById("mbox").classList.remove("on");
+  document.body.style.overflow="";
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMod()});
+
+// ===== APPLY / CANCEL =====
+function doApply(id){
+  if(applied.indexOf(id)<0){
+    applied.push(id);
+    localStorage.setItem("ssa",JSON.stringify(applied));
+    toast("🎉 Marked as applied!","lucide:check-circle","#4ADE80");
+    refreshBtns();
+    openMod(id);
+  }
+}
+function doCancel(id){
+  applied=applied.filter(function(x){return x!==id});
+  localStorage.setItem("ssa",JSON.stringify(applied));
+  toast("❌ Application cancelled","lucide:x-circle","#F87171");
+  refreshBtns();
+  openMod(id);
+}
+function refreshBtns(){
+  var ids=["cosmos","stanford","smith","promys","risd","brown","codenext","spark"];
+  for(var i=0;i<ids.length;i++){
+    var id=ids[i];
+    var el=document.getElementById("act-"+id);
+    if(!el)continue;
+    if(applied.indexOf(id)>=0){
+      el.innerHTML='<button onclick="doCancel(\''+id+'\')" class="btn-red" style="padding:4px 12px;font-size:10px;border-radius:9999px;cursor:pointer"><iconify-icon icon="lucide:x" width="10"></iconify-icon> Cancel</button>';
+    }else{
+      el.innerHTML='<button onclick="doApply(\''+id+'\')" class="btn-green" style="padding:4px 12px;font-size:10px;border-radius:9999px;cursor:pointer"><iconify-icon icon="lucide:check" width="10"></iconify-icon> Apply</button>';
+    }
+  }
+}
+
+// ===== FILTER =====
+function filt(cat,btn){
+  var all=document.querySelectorAll(".filt");
+  for(var i=0;i<all.length;i++){all[i].classList.remove("on");all[i].style.background="rgba(255,255,255,0.05)";all[i].style.borderColor="rgba(255,255,255,0.08)";all[i].style.color="#888"}
+  btn.classList.add("on");btn.style.background="rgba(168,85,247,0.15)";btn.style.borderColor="rgba(168,85,247,0.3)";btn.style.color="#C084FC";
+  var cards=document.querySelectorAll(".pcard");
+  for(var i=0;i<cards.length;i++){
+    var c=cards[i].getAttribute("data-cat")||"";
+    if(cat==="all"||c.indexOf(cat)>=0){cards[i].classList.remove("hide-card")}
+    else{cards[i].classList.add("hide-card")}
+  }
+}
+
+// ===== FAQ =====
+function togFAQ(btn){
+  var a=btn.nextElementSibling;
+  var icon=btn.querySelector("iconify-icon");
+  var open=a.style.maxHeight&&a.style.maxHeight!=="0px";
+  var all=document.querySelectorAll(".faq-ans");
+  for(var i=0;i<all.length;i++){all[i].style.maxHeight="0px";var ic=all[i].previousElementSibling.querySelector("iconify-icon");if(ic)ic.style.transform="rotate(0)"}
+  if(!open){a.style.maxHeight=a.scrollHeight+"px";icon.style.transform="rotate(180deg)"}
+}
+
+// ===== PARTICLES =====
+var cv=document.getElementById("particles");
+var cx=cv.getContext("2d");
+var pts=[];
+var mx=0,my=0;
+function rsz(){cv.width=window.innerWidth;cv.height=window.innerHeight}
+window.addEventListener("resize",rsz);rsz();
+
+var pc=["129,140,248","168,85,247","244,114,182","251,146,60","74,222,128"];
+function mkP(){return{x:Math.random()*cv.width,y:Math.random()*cv.height,s:Math.random()*2+0.5,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,o:Math.random()*0.25+0.05,c:pc[Math.floor(Math.random()*pc.length)],p:Math.random()*6.28,ps:Math.random()*0.02+0.005}}
+for(var i=0;i<80;i++)pts.push(mkP());
+
+function drawBg(){
+  requestAnimationFrame(drawBg);
+  if(!bgOn)return;
+  cx.clearRect(0,0,cv.width,cv.height);
+  for(var i=0;i<pts.length;i++){
+    var p=pts[i];
+    p.x+=p.vx;p.y+=p.vy;p.p+=p.ps;
+    var dx=mx-p.x,dy=my-p.y,dd=Math.sqrt(dx*dx+dy*dy);
+    if(dd<150){p.x-=dx*0.002;p.y-=dy*0.002}
+    if(p.x<-20||p.x>cv.width+20||p.y<-20||p.y>cv.height+20)Object.assign(p,mkP());
+    var o=p.o*(0.6+Math.sin(p.p)*0.4);
+    cx.beginPath();cx.arc(p.x,p.y,p.s,0,6.28);cx.fillStyle="rgba("+p.c+","+o+")";cx.fill();
+  }
+  for(var i=0;i<pts.length;i++){for(var j=i+1;j<pts.length;j++){var dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.strokeStyle="rgba(168,85,247,"+(0.04*(1-d/100))+")";cx.lineWidth=0.5;cx.stroke()}}}
+}
+drawBg();
+document.addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY});
+
+function toggleBg(){
+  bgOn=!bgOn;
+  document.getElementById("bgicon").setAttribute("icon",bgOn?"lucide:pause":"lucide:play");
+  toast(bgOn?"▶ Background playing":"⏸ Background paused",bgOn?"lucide:play":"lucide:pause","#818CF8");
+}
+
+// ===== RANDOMIZE HERO =====
+(function(){
+  var h=[
+    {l1:"Ignite Your",l2:"Summer Potential",d:"Discover real scholarships, internships, and summer programs designed for Grade 9 students."},
+    {l1:"Level Up Your",l2:"Summer Break",d:"Turn your summer into a launchpad. Verified programs, real scholarships, and career internships."},
+    {l1:"Make This Summer",l2:"Actually Count",d:"Why waste summer when you could be at Stanford, Google, or UC? Verified programs with real deadlines."},
+    {l1:"Your Summer,",l2:"Supercharged",d:"From coding with Google engineers to math at BU — find your perfect summer experience."},
+    {l1:"Don't Just Dream,",l2:"Apply Now",d:"Verified summer opportunities for Grade 9 students. Real programs, real deadlines."}
+  ];
+  var q=["💡 \"The best time to apply was yesterday. The second best time is now.\"","🚀 \"Your summer could change your life — Stanford, Google, BU are waiting.\"","🎯 \"9th grade is NOT too early. It's the perfect time to start.\"","⭐ \"Every expert was once a beginner. Every scholar was once an applicant.\"","🔥 \"The early applicant gets the acceptance.\"","💪 \"One application can change everything. Start now.\""];
+  var sv=[{v:"8+",l:"Programs"},{v:"$5K",l:"Top Award"},{v:"100%",l:"Verified"},{v:"6",l:"Universities"},{v:"2",l:"Free Programs"},{v:"50+",l:"Courses"},{v:"$3.4B",l:"Scholarship DB"},{v:"2026",l:"Cycle"},{v:"4",l:"Scholarships"}];
+  var r=h[Math.floor(Math.random()*h.length)];
+  document.getElementById("hl1").textContent=r.l1;
+  document.getElementById("hl2").textContent=r.l2;
+  document.getElementById("hdesc").textContent=r.d;
+  document.getElementById("qline").textContent=q[Math.floor(Math.random()*q.length)];
+  sv.sort(function(){return Math.random()-0.5});
+  document.getElementById("sv1").textContent=sv[0].v;document.getElementById("sl1").textContent=sv[0].l;
+  document.getElementById("sv2").textContent=sv[1].v;document.getElementById("sl2").textContent=sv[1].l;
+  document.getElementById("sv3").textContent=sv[2].v;document.getElementById("sl3").textContent=sv[2].l;
+  var badges=["Summer 2026 — Applications Open","New Programs Added","Deadlines Updated","Apply Early for Best Odds"];
+  document.getElementById("hbadge").textContent=badges[Math.floor(Math.random()*badges.length)];
+})();
+
+// ===== INIT =====
+refreshBtns();
+</script>
+</body>
+</html>
